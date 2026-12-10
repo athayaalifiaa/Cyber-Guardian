@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Guardian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+
+    <!-- FRAME 1: HOME -->
+    <section class="screen active" id="home" data-screen="home">
+      <img class="bg-main" src="assets/Background.png" alt="" draggable="false">
+      <img class="logo-home" src="assets/LOGO.png" alt="Cyber Guardian" draggable="false">
+      <button class="btn btn-play" type="button" aria-label="Play" data-goto="selectLevel"><img src="assets/PLAY.png" alt="Play" draggable="false"></button>
+      <button class="btn btn-setting-home" type="button" aria-label="Setting" data-open="settings"><img src="assets/setting.png" alt="Setting" draggable="false"></button>
+      <button class="btn btn-petunjuk" type="button" aria-label="Petunjuk" data-goto="petunjuk1"><img src="assets/Petunjuk.png" alt="Petunjuk" draggable="false"></button>
+    </section>
+
+    <!-- FRAME 2: PILIH LEVEL -->
+    <section class="screen" id="selectLevel" data-screen="selectLevel">
+      <img class="bg-main" src="assets/Background.png" alt="" draggable="false">
+      <button class="btn btn-home-level" type="button" aria-label="Home" data-goto="home"><img src="assets/Home.png" alt="Home" draggable="false"></button>
+      <button class="btn btn-level1" type="button" aria-label="Level 1" data-level="1"><img src="assets/Level1.png" alt="Level 1" draggable="false"></button>
+      <button class="btn btn-setting-level" type="button" aria-label="Setting" data-open="settings"><img src="assets/setting.png" alt="Setting" draggable="false"></button>
+      <button class="btn btn-level2" type="button" aria-label="Level 2" data-level="2"><img src="assets/Level2.png" alt="Level 2" draggable="false"></button>
+      <button class="pill btn-quiz" id="btn-quiz" type="button">Kerjakan Kuis Akhir</button>
+      <button class="btn btn-level3" type="button" aria-label="Level 3" data-level="3"><img src="assets/Level3.png" alt="Level 3" draggable="false"></button>
+    </section>
+
+    <!-- FRAME 3: PETUNJUK 1 -->
+    <section class="screen" id="petunjuk1" data-screen="petunjuk1">
+      <img class="bg-main" src="assets/Background.png" alt="" draggable="false">
+      <img class="title-petunjuk1" src="assets/Lpetunjuk.png" alt="Petunjuk" draggable="false">
+      <img class="info-databuddy" src="assets/PDataBuddy.png" alt="" draggable="false">
+      <img class="info-tower" src="assets/PTower.png" alt="" draggable="false">
+      <img class="info-server" src="assets/Pserver.png" alt="" draggable="false">
+      <button class="btn btn-lanjut" type="button" aria-label="Lanjut" data-goto="petunjuk2"><img src="assets/Lanjut.png" alt="Lanjut" draggable="false"></button>
+    </section>
+
+    <!-- FRAME 5: PETUNJUK 2 -->
+    <section class="screen" id="petunjuk2" data-screen="petunjuk2">
+      <img class="bg-main" src="assets/Background.png" alt="" draggable="false">
+      <img class="title-petunjuk2" src="assets/Lpetunjuk.png" alt="Petunjuk" draggable="false">
+      <img class="info-virus" src="assets/JenisVirus.png" alt="" draggable="false">
+      <img class="info-horseware" src="assets/PHorseware.png" alt="" draggable="false">
+      <button class="btn btn-keluar" type="button" aria-label="Keluar" data-goto="home"><img src="assets/Keluar.png" alt="Keluar" draggable="false"></button>
+    </section>
+
+    <!-- FRAME 7: KUIS AKHIR (post-test) -->
+    <section class="screen" id="quiz" data-screen="quiz">
+      <img class="bg-main" src="assets/Background.png" alt="" draggable="false">
+      <button class="btn btn-home-level" type="button" aria-label="Home" data-goto="selectLevel"><img src="assets/Home.png" alt="Home" draggable="false"></button>
+      <div id="quiz-box"></div>
+    </section>
+
+    <!-- FRAME 6: GAME -->
+    <section class="screen" id="game" data-screen="game">
+      <img class="bg-game" src="assets/Background2.png" alt="" draggable="false">
+      <img class="road" src="assets/Jalan.png" alt="" draggable="false">
+      <img class="server" id="server_mc" src="assets/BaseServer.png" alt="Server" draggable="false">
+
+      <div class="layer" id="layer-pads"></div>
+      <div class="layer" id="layer-enemy"></div>
+      <div class="layer" id="layer-buddy"></div>
+      <div class="layer" id="layer-towers">
+        <div class="tower tA" id="tower1_mc" data-frame="0" data-type="A"><img class="f0" src="assets/towerA3.png" alt="" draggable="false"><img class="f1" src="assets/toweA2.png" alt="" draggable="false"><img class="f2" src="assets/towerA1.png" alt="" draggable="false"></div>
+        <div class="tower tB" id="tower2_mc" data-frame="0" data-type="B"><img class="f0" src="assets/TowerB1.png" alt="" draggable="false"><img class="f1" src="assets/TowerB2.png" alt="" draggable="false"><img class="f2" src="assets/TowerB3.png" alt="" draggable="false"></div>
+      </div>
+      <div class="layer" id="layer-bullet"></div>
+      <div class="layer" id="layer-fx"></div>
+      <div id="range"></div>
+
+      <img class="healthbar" id="healthBar_mc" src="assets/darah.png" alt="Health server" draggable="false">
+
+      <div id="leak-info">Virus lolos: 0/3</div>
+
+      <!-- HUD -->
+      <button class="btn hud-home" id="btn-game-home" type="button" aria-label="Home"><img src="assets/Home.png" alt="Home" draggable="false"></button>
+      <button class="btn btn-pause" id="btn-pause" type="button" aria-label="Jeda" title="Jeda (P)"></button>
+      <div id="hud-chips">
+        <div class="chip"><span>Energi</span><b id="v-energy">0</b></div>
+        <div class="chip"><span>Gelombang</span><b id="v-wave">0/0</b></div>
+        <div class="chip"><span>Data</span><b id="v-data">0/0</b></div>
+      </div>
+      <div id="wavebox">
+        <button class="btn" id="btn-wave" type="button" aria-label="Mulai gelombang"><img src="assets/tombolplay.png" alt="Mulai" draggable="false"></button>
+        <div class="wave-label" id="wave-label">Gelombang 1</div>
+        <button class="pill" id="btn-speed" type="button">Kecepatan x1</button>
+      </div>
+      <div id="popup"></div>
+    </section>
+
+
+    <!-- NOTIFIKASI -->
+    <div id="toast" role="status"></div>
+
+    <!-- MODAL HASIL -->
+    <div class="modal" id="modal-result">
+      <div class="panel">
+        <h2 id="res-title">Level Selesai!</h2>
+        <p id="res-text"></p>
+        <div class="res-stats" id="res-stats"></div>
+        <div class="res-btns">
+          <button class="btn res-again" id="res-again" type="button" aria-label="Mulai lagi"><img src="assets/mulailagi.png" alt="Mulai lagi" draggable="false"></button>
+          <button class="btn res-next" id="res-next" type="button" aria-label="Lanjut"><img src="assets/Lanjut.png" alt="Lanjut" draggable="false"></button>
+          <button class="btn res-home" id="res-home" type="button" aria-label="Home"><img src="assets/Home.png" alt="Home" draggable="false"></button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- MODAL JEDA -->
+    <div class="modal" id="modal-pause">
+      <div class="panel pause">
+        <h2>Jeda</h2>
+        <p>Permainan dihentikan sebentar.</p>
+        <div class="res-btns">
+          <button class="btn res-next" id="pz-resume" type="button" aria-label="Lanjut"><img src="assets/Lanjut.png" alt="Lanjut" draggable="false"></button>
+          <button class="btn res-again" id="pz-again" type="button" aria-label="Mulai lagi"><img src="assets/mulailagi.png" alt="Mulai lagi" draggable="false"></button>
+          <button class="btn res-home" id="pz-home" type="button" aria-label="Home"><img src="assets/Home.png" alt="Home" draggable="false"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PENGATURAN -->
+    <div class="modal" id="modal-settings">
+      <div class="panel small">
+        <h2>Pengaturan</h2>
+        <div class="row"><span>Suara</span><button class="pill" id="set-sound" type="button">Nyala</button></div>
+        <div class="row"><span>Progres level</span><button class="pill danger" id="set-reset" type="button">Reset</button></div>
+        <button class="btn modal-close" id="set-close" type="button" aria-label="Tutup"><img src="assets/exit.png" alt="Tutup" draggable="false"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<button id="btn-fs" type="button" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="ico-enter" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="ico-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
