@@ -8,6 +8,11 @@
   var root = document.documentElement;
   var $ = function (s) { return document.querySelector(s); };
 
+  /* ---------- Gambar UI beresolusi 2x: ditampilkan setengah dari ukuran pikselnya (biar tajam) ---------- */
+  function sizeHd(im) { if (im.naturalWidth) { im.style.width = (im.naturalWidth / 2) + 'px'; im.style.height = (im.naturalHeight / 2) + 'px'; } }
+  document.addEventListener('load', function (ev) { if (ev.target.classList && ev.target.classList.contains('hd')) sizeHd(ev.target); }, true);
+  Array.prototype.forEach.call(document.querySelectorAll('img.hd'), function (im) { if (im.complete) sizeHd(im); });
+
   /* ---------- Skala stage (rasio tetap, seperti "Show all" di Flash) ---------- */
   function fit() {
     root.style.setProperty('--scale', Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
@@ -24,6 +29,11 @@
     if (name !== 'game') CG.game.stop();
     Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('active', k === name); });
     root.classList.toggle('in-game', name === 'game');
+    // musik: layar game memilih lagunya sendiri (lihat CG.game.start); layar lain memakai lagu menu
+    if (name !== 'game') {
+      CG.music.play('menu');
+      CG.music.duck(name === 'quiz' || name === 'sim' ? 0.55 : 1);   // lebih pelan saat anak sedang berpikir
+    }
   }
   CG.nav = { goto: gotoAndStop };
 
@@ -63,13 +73,17 @@
     if (n > unlocked) { unlocked = n; saveProgress(); renderLevels(); }
   };
 
-  /* kuis akhir: terbuka setelah Level 3 selesai */
-  var QKEY = 'cyberGuardian.quiz', quizBtn = $('#btn-quiz');
-  function quizOpen() { try { return localStorage.getItem(QKEY) === '1'; } catch (e) { return false; } }
-  function renderQuizBtn() { quizBtn.style.display = quizOpen() ? '' : 'none'; }
-  CG.unlockQuiz = function () { try { localStorage.setItem(QKEY, '1'); } catch (e) {} renderQuizBtn(); };
+  /* Simulasi: tombolnya ada di halaman awal dan selalu terbuka (tidak perlu menamatkan game).
+     Kuis akhir: terbuka setelah Level 3 selesai. */
+  var QKEY = 'cyberGuardian.quiz';
+  var quizBtn = $('#btn-quiz'), simBtn = $('#btn-sim');
+  function flag(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+  function setFlag(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
+  function renderExtraBtns() { quizBtn.style.display = flag(QKEY) ? '' : 'none'; }
+  CG.unlockQuiz = function () { setFlag(QKEY); renderExtraBtns(); };
+  simBtn.addEventListener('click', function () { CG.audio.play('click'); CG.sim.start(); gotoAndStop('sim'); });
   quizBtn.addEventListener('click', function () { CG.audio.play('click'); CG.quiz.start(); gotoAndStop('quiz'); });
-  renderQuizBtn();
+  renderExtraBtns();
 
   var levelBtns = Array.prototype.slice.call(document.querySelectorAll('[data-level]'));
   function renderLevels() {
@@ -107,7 +121,8 @@
 
   /* ---------- Pengaturan ---------- */
   var setModal = $('#modal-settings'), soundBtn = $('#set-sound'), resetBtn = $('#set-reset');
-  function renderSound() { soundBtn.textContent = CG.audio.enabled ? 'Nyala' : 'Mati'; soundBtn.classList.toggle('off', !CG.audio.enabled); }
+  function setImg(btn, file, alt) { var im = btn.querySelector('img'); im.src = 'assets/' + file + '.png'; im.alt = alt; }
+  function renderSound() { setImg(soundBtn, CG.audio.enabled ? 'btn_sound_on' : 'btn_sound_off', CG.audio.enabled ? 'Nyala' : 'Mati'); }
   renderSound();
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-open="settings"]'), function (b) {
@@ -120,14 +135,14 @@
   var resetArmed = false;
   resetBtn.addEventListener('click', function () {
     if (!resetArmed) {
-      resetArmed = true; resetBtn.textContent = 'Yakin?';
-      setTimeout(function () { resetArmed = false; resetBtn.textContent = 'Reset'; }, 2500);
+      resetArmed = true; setImg(resetBtn, 'btn_reset_yakin', 'Yakin?');
+      setTimeout(function () { resetArmed = false; setImg(resetBtn, 'btn_reset', 'Reset'); }, 2500);
       return;
     }
     unlocked = 1; saveProgress(); renderLevels();
-    try { localStorage.removeItem(QKEY); localStorage.removeItem('cyberGuardian.quizBest'); } catch (e) {}
-    renderQuizBtn();
-    resetArmed = false; resetBtn.textContent = 'Reset';
+    try { localStorage.removeItem(QKEY); localStorage.removeItem('cyberGuardian.sim'); localStorage.removeItem('cyberGuardian.quizBest'); } catch (e) {}
+    renderExtraBtns();
+    resetArmed = false; setImg(resetBtn, 'btn_reset', 'Reset');
     CG.toast('Progres level direset');
   });
 })();

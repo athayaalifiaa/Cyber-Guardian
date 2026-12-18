@@ -70,7 +70,7 @@
     for (var i = 0; i < order.length; i++) dots += '<i class="' + (i < idx ? 'done' : (i === idx ? 'now' : '')) + '"></i>';
     box.innerHTML =
       '<div class="panel quiz-panel">' +
-        '<h2>Kuis Akhir</h2>' +
+        '<img class="rib hd" src="assets/ribbon_kuis_akhir.png" alt="Kuis Akhir" draggable="false">' +
         '<div class="q-top"><span class="q-count">Soal ' + (idx + 1) + ' dari ' + order.length + '</span><div class="q-dots">' + dots + '</div></div>' +
         '<div class="q-text">' + esc(q.q) + '</div>' +
         '<div class="q-opts">' +
@@ -117,14 +117,15 @@
     if (isBest) { setBest(score); best = score; }
     var stars = score >= 80 ? 3 : (score >= 60 ? 2 : 1);
     var title = score >= 80 ? 'Hebat sekali!' : (score >= 60 ? 'Bagus!' : 'Ayo semangat!');
+    var ribbon = score >= 80 ? 'ribbon_hebat_sekali' : (score >= 60 ? 'ribbon_bagus' : 'ribbon_ayo_semangat');
     var msg = score >= 80 ? 'Kamu sudah jadi Penjaga Dunia Digital sejati!'
             : score >= 60 ? 'Sedikit lagi kamu jadi jagoan keamanan digital!'
             : 'Baca petunjuk lagi dan main lagi ya, nanti pasti bisa!';
     var starHtml = '';
-    for (var i = 0; i < 3; i++) starHtml += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';
+    for (var i = 0; i < 3; i++) starHtml += '<img class="hd" src="assets/' + (i < stars ? 'ui_star_on' : 'ui_star_off') + '.png" alt="' + (i < stars ? 'bintang' : '') + '" draggable="false">';
     box.innerHTML =
       '<div class="panel quiz-panel result">' +
-        '<h2>' + title + '</h2>' +
+        '<img class="rib hd" src="assets/' + ribbon + '.png" alt="' + title + '" draggable="false">' +
         '<div class="q-stars">' + starHtml + '</div>' +
         '<div class="q-score"><small>Nilai kamu</small><b>' + score + '</b><small>dari 100</small></div>' +
         '<p>' + msg + '</p>' +

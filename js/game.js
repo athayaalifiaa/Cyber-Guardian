@@ -15,6 +15,8 @@
   var btnWave = $('#btn-wave'), waveLabel = $('#wave-label'), btnSpeed = $('#btn-speed');
   var modal = $('#modal-result'), pauseModal = $('#modal-pause'), btnPause = $('#btn-pause');
 
+  function setSpeedImg(n) { var im = btnSpeed.querySelector('img'); im.src = 'assets/btn_speed_x' + n + '.png'; im.alt = 'Kecepatan x' + n; }
+
   var S = null, running = false, lastT = 0, raf = 0;
 
   /* ---------- jalur (Catmull-Rom dari titik kontrol) ---------- */
@@ -96,10 +98,11 @@
     var cfg = CG.LEVELS[level];
     clearDynamic();
     modal.classList.remove('open'); pauseModal.classList.remove('open'); gameEl.classList.remove('paused');
+    CG.music.play(level >= 3 ? 'boss' : 'game'); CG.music.duck(1);
     S = { level: level, cfg: cfg, wave: 0, totalWaves: cfg.waves.length, status: 'ready', energy: cfg.energy, hp: CG.HEALTH.max,
           enemies: [], buddies: [], bullets: [], towers: [], spawns: [], waveT: 0, speed: 1, killed: 0, buddySaved: 0, buddyLost: 0,
           selected: null, bossT: 0, endT: 0, pads: [], loseReason: '', paused: false };
-    btnSpeed.textContent = 'Kecepatan x1';
+    setSpeedImg(1);
     hintShown = false; buddyWarned = false;
     CG.STARTERS.forEach(function (st) {
       var e = document.getElementById(st.id);
@@ -258,7 +261,7 @@
       for (var k = 0; k < g[1]; k++) S.spawns.push({ t: g[3] + k * g[2], type: g[0] });
     });
     var lastT = S.spawns.reduce(function (m, x) { return Math.max(m, x.t); }, 0);
-    S.spawns.push({ t: lastT + CG.BUDDY.sendAfter, type: 'buddy' });
+    S.spawns.push({ t: S.cfg.buddyAt != null ? S.cfg.buddyAt : lastT + CG.BUDDY.sendAfter, type: 'buddy' });
     S.spawns.sort(function (a, b) { return a.t - b.t; });
     S.waveT = 0; S.status = 'wave';
     CG.audio.play('wave');
@@ -343,8 +346,8 @@
         if (sp.type === 'buddy') spawnBuddy(); else spawnEnemy(sp.type);
       }
       // Horse Ware membuka pintu bagi virus lain
-      var boss = S.enemies.filter(function (e) { return e.def.boss && !e.dead; })[0];
-      if (boss) {
+      var boss = CG.BOSS_OPENS_DOOR ? S.enemies.filter(function (e) { return e.def.boss && !e.dead; })[0] : null;
+      if (boss && S.cfg.bossMinions !== false) {
         S.bossT += dt;
         if (S.bossT >= 3.2) {
           S.bossT = 0;
@@ -515,20 +518,21 @@
     S.status = 'over';
     hidePopup();
     var title = $('#res-title'), text = $('#res-text'), stats = $('#res-stats'), next = $('#res-next');
-    title.textContent = win ? 'Level Selesai!' : 'Game Over';
-    title.className = win ? 'win' : 'lose';
+    title.src = win ? 'assets/ribbon_level_selesai.png' : 'assets/ribbon_game_over.png';
+    title.alt = win ? 'Level Selesai!' : 'Game Over';
     text.textContent = win ? 'Server berhasil kamu amankan. Dunia digital selamat!' :
       (S.loseReason === 'boss' ? 'Horse Ware berhasil masuk dan mematikan server! Hentikan dia sebelum sampai gerbang.' : 'Sudah ada 4 virus yang lolos ke server. Coba atur tower lebih baik lagi!');
     stats.innerHTML = '<div><span>Virus dihentikan</span><b>' + S.killed + '</b></div>' +
       '<div><span>Data Buddy selamat</span><b>' + S.buddySaved + '/' + S.totalWaves + '</b></div>' +
       '<div><span>Virus yang lolos</span><b>' + Math.min(CG.HEALTH.maxLeak, CG.HEALTH.max - S.hp) + '/' + CG.HEALTH.maxLeak + '</b></div>';
     if (win && S.level >= 3) {
-      text.textContent = 'Hebat! Semua level sudah selesai. Yuk kerjakan kuis akhir!';
+      text.textContent = 'Hebat! Horse Ware berhasil dihentikan. Yuk kerjakan kuis akhir!';
       CG.unlockQuiz();
     }
     next.style.display = win ? '' : 'none';
     if (win) CG.unlock(S.level + 1);
     CG.audio.play(win ? 'win' : 'lose');
+    CG.music.duck(0.25);
     modal.classList.add('open');
     updateHud();
   }
@@ -540,6 +544,7 @@
     pauseModal.classList.toggle('open', v);
     gameEl.classList.toggle('paused', v);
     if (v) hidePopup();
+    CG.music.duck(v ? 0.3 : 1);
   }
   btnPause.addEventListener('click', function (ev) { ev.stopPropagation(); CG.audio.play('click'); setPause(true); });
   $('#pz-resume').addEventListener('click', function () { CG.audio.play('click'); setPause(false); });
@@ -553,7 +558,7 @@
   btnSpeed.addEventListener('click', function () {
     if (!S) return;
     S.speed = S.speed === 1 ? 2 : 1;
-    btnSpeed.textContent = 'Kecepatan x' + S.speed;
+    setSpeedImg(S.speed);
     CG.audio.play('click');
   });
   $('#btn-game-home').addEventListener('click', function () { CG.audio.play('click'); stop(); CG.nav.goto('selectLevel'); });

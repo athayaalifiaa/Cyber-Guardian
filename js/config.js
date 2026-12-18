@@ -43,11 +43,11 @@ CG.ENEMIES = {
   spy:  { name: 'Spyware',    img: 'Spyware',        w: 143, h: 112, hp: 40,   speed: 110, reward: 8,   dmg: 1 },
   mal:  { name: 'Malware',    img: 'malware',        w: 148, h: 139, hp: 90,   speed: 80,  reward: 12,  dmg: 1 },
   ran:  { name: 'Ransomware', img: 'ransomware',     w: 135, h: 130, hp: 210,  speed: 62,  reward: 20,  dmg: 1 },
-  boss: { name: 'Horse Ware', img: 'HorsewareBoss',  w: 226, h: 237, hp: 1200, speed: 36,  reward: 150, dmg: 0, boss: true, killsServer: true }
+  boss: { name: 'Horse Ware', img: 'HorsewareBoss',  w: 226, h: 237, hp: 1000, speed: 48,  reward: 100, dmg: 0, boss: true, killsServer: true }
 };
 
 /* Data Buddy (frame animasi DataBuddy1..4). h = tinggi gambar asli. */
-CG.BUDDY = { speed: 75, hp: 8, damage: 0.8, sendAfter: 1.5, reward: 25, scale: 0.42, frames: ['DataBuddy1', 'DataBuddy2', 'DataBuddy3', 'DataBuddy4'], heights: [313, 294, 286, 319], widths: [267, 242, 249, 242], };
+CG.BUDDY = { speed: 75, hp: 8, damage: 0.6, sendAfter: 1.5, reward: 25, scale: 0.42, frames: ['DataBuddy1', 'DataBuddy2', 'DataBuddy3', 'DataBuddy4'], heights: [313, 294, 286, 319], widths: [267, 242, 249, 242], };
 
 /* Aturan gerbang server: virus kecil boleh lolos maksimal 3 kali (yang ke-4 bikin kalah).
    Horse Ware (bos) kalau sampai masuk = server langsung mati.
@@ -65,23 +65,27 @@ CG.HEALTH = {
 
 /* Level. Tiap gelombang = daftar grup [tipe, jumlah, jeda antar musuh (detik), mulai setelah (detik)]. */
 CG.WAVE_BONUS = 40;
+/* Horse Ware (bos) membuka pintu dan melepas virus kecil selama masih hidup.
+   Di level 3 yang isinya bos saja, ini dimatikan (false). Ganti ke true kalau mau dinyalakan lagi. */
+CG.BOSS_OPENS_DOOR = false;
+
+/* Level 1 & 2: virus sedikit saja supaya ringan dimainkan anak-anak.
+   Level 3: HANYA bos Horse Ware (tanpa virus kecil). bossMinions:false = bos tidak melepas virus tambahan.
+   buddyAt = kapan Data Buddy dikirim di tiap gelombang (detik); 0 = langsung, jadi dia jalan duluan di depan bos. */
 CG.LEVELS = {
-  1: { energy: 240, hpMul: 1, waves: [
-    [['spy', 6, 1.5, 0]],
-    [['spy', 5, 1.2, 0], ['mal', 4, 2, 7]],
-    [['mal', 6, 1.6, 0], ['spy', 8, 1, 3]]
+  1: { energy: 260, hpMul: 0.9, waves: [
+    [['spy', 4, 2, 0]],
+    [['spy', 4, 1.6, 0], ['mal', 2, 2.5, 6]],
+    [['mal', 4, 2, 0], ['spy', 4, 1.4, 3]]
   ] },
-  2: { energy: 260, hpMul: 1.3, waves: [
-    [['mal', 6, 1.6, 0], ['spy', 6, 1, 2]],
-    [['ran', 3, 3, 0], ['spy', 8, 1, 2]],
-    [['ran', 4, 2.6, 0], ['mal', 8, 1.3, 2]],
-    [['ran', 5, 2.2, 0], ['spy', 10, 0.9, 1], ['mal', 6, 1.4, 4]]
+  2: { energy: 280, hpMul: 1.05, waves: [
+    [['mal', 4, 2, 0], ['spy', 4, 1.4, 2]],
+    [['ran', 2, 3.5, 0], ['spy', 5, 1.3, 2]],
+    [['ran', 3, 3, 0], ['mal', 5, 1.8, 2], ['spy', 4, 1.2, 6]]
   ] },
-  3: { energy: 340, hpMul: 1.2, waves: [
-    [['mal', 8, 1.4, 0], ['spy', 6, 1, 2]],
-    [['ran', 4, 2.4, 0], ['spy', 10, 0.9, 1]],
-    [['ran', 5, 2.2, 0], ['mal', 10, 1.2, 2]],
-    [['ran', 6, 2, 0], ['mal', 8, 1.2, 1], ['spy', 12, 0.8, 3]],
-    [['boss', 1, 0, 0], ['ran', 5, 2, 6], ['mal', 8, 1.2, 3], ['spy', 12, 0.7, 5]]
+  3: { energy: 340, hpMul: 1, bossMinions: false, buddyAt: 0, waves: [
+    [['boss', 1, 0, 6]],
+    [['boss', 1, 0, 6]],
+    [['boss', 2, 10, 6]]
   ] }
 };

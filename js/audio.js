@@ -10,6 +10,7 @@
   A.setEnabled = function (v) {
     A.enabled = !!v;
     try { localStorage.setItem('cyberGuardian.sound', v ? 'on' : 'off'); } catch (e) {}
+    if (CG.music) CG.music.refresh();
   };
 
   function ensure() {

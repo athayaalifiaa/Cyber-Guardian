@@ -1,0 +1,35 @@
+DAFTAR ASET UI BARU (dibuat sendiri, gaya sama dengan aset Animate)
+Semua PNG transparan, resolusi 2x (ditampilkan setengah ukuran pikselnya supaya tajam).
+
+TOMBOL
+  btn_pause.png               tombol jeda (bulat)
+  btn_fullscreen.png          tombol layar penuh
+  btn_fullscreen_exit.png     tombol keluar layar penuh
+  btn_speed_x1.png / _x2.png  tombol kecepatan permainan
+  btn_kuis.png                tombol "Kerjakan Kuis Akhir"
+  btn_sound_on.png / _off.png tombol suara Nyala / Mati (pengaturan)
+  btn_reset.png / _yakin.png  tombol reset progres / konfirmasi
+
+PITA JUDUL (teks sudah menyatu dengan gambar)
+  ribbon_jeda, ribbon_pengaturan, ribbon_level_selesai (hijau), ribbon_game_over (merah),
+  ribbon_kuis_akhir, ribbon_hebat_sekali, ribbon_bagus, ribbon_ayo_semangat
+
+PANEL / BINGKAI
+  ui_panel_hasil, ui_panel_jeda, ui_panel_pengaturan, ui_panel_kuis, ui_panel_kuis_hasil
+  ui_popup (menu pasang/upgrade tower)   ui_title_pill (judul kecil di popup)
+  ui_card, ui_card_jual (kartu pilihan tower)   ui_badge_gold (label harga / level)
+  ui_chip (kotak Energi/Gelombang/Data)   ui_toast (notifikasi)
+  ui_row_pengaturan, ui_row_hasil (baris putih)
+
+KUIS
+  ui_option, ui_option_benar, ui_option_salah   (kotak pilihan jawaban)
+  ui_letter, ui_letter_benar, ui_letter_salah   (bulatan A/B/C)
+  ui_feedback_benar, ui_feedback_salah          (kotak penjelasan)
+  ui_dot_belum, ui_dot_sekarang, ui_dot_selesai (penanda soal)
+  ui_star_on, ui_star_off                       (bintang nilai)
+
+LAIN-LAIN
+  ui_hpbar_bingkai, ui_hpfill_merah, ui_hpfill_hijau  (bar nyawa musuh & Data Buddy)
+  ui_range                                             (lingkaran jangkauan tower)
+
+FONT: fonts/LilitaOne-Regular.ttf (lisensi SIL OFL, lihat fonts/OFL-LilitaOne.txt)
